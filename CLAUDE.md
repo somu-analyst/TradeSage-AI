@@ -3,6 +3,28 @@
 Hosted, multi-user web front end for the options analytics engine in `NYSE_DATA`.
 **This repo is the WEB APP. It is not the engine.**
 
+## 🚨 ISOLATION — this project must never disturb the live system
+
+A Telegram bot, a Streamlit dashboard and a nightly EOD capture are **running in production**
+on the same machine, sharing one 4.7 GB SQLite database. Three ways this project could break
+them, and the rule for each:
+
+| Risk | Rule |
+|---|---|
+| **Packages** — the bot runs on the SYSTEM python (pandas 2.3.3, numpy 2.2.6, PTB 22.6). One `pip install` could bump those under the running bot. | **Always use `.venv\Scripts\python.exe`.** It was created with `--system-site-packages`, so it READS the engine's libraries but every install lands inside `.venv`. Never `pip install` with the system interpreter. |
+| **Database** — a write, or even a long transaction, can lock the nightly capture out. | **Open the live DB READ-ONLY, always**: `sqlite3.connect("file:...?mode=ro", uri=True)`. Verified: a write attempt is refused by the driver. If this project ever needs its OWN tables (users, sessions), they go in a **separate** `tradeops_web.db` — never in `US_data_OpenBB.db`. |
+| **Ports** — 8502 belongs to the live dashboard. | Bind **8000+**. Never 8501/8502. |
+
+Also: **never write into `NYSE_DATA/`.** The filesystem allows it; that is not permission.
+Import from it, read from it, do not modify it.
+
+**Run `.venv\Scripts\python.exe verify_isolation.py` at the start of every session.** It
+proves all of the above rather than assuming it, and takes a second.
+
+One import caveat: `import telegram_bot_optimized` runs the engine's module-level setup,
+which loads the encrypted key vault. That is read-only and safe, but it means the engine's
+secrets are in the process — treat the web process as trusted, and never log `os.environ`.
+
 ## ⚡ Read this before writing any code
 
 - **The engine already exists and is not to be rebuilt.**

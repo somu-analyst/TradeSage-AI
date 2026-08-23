@@ -20,3 +20,6 @@ venv/
 tools/
 .idea/
 .vscode/
+
+# venv — isolated from the live bot interpreter
+.venv/
