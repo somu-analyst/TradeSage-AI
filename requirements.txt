@@ -1,0 +1,10 @@
+# Web app only. The ENGINE's own deps come from NYSE_DATA/requirements.txt --
+# this app imports that engine rather than reimplementing it.
+fastapi
+uvicorn[standard]
+jinja2
+python-multipart          # form posts
+itsdangerous              # signed session cookies
+fastapi-users[sqlalchemy] # auth -- do NOT hand-roll
+sqlalchemy
+passlib[bcrypt]

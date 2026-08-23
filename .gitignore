@@ -1,0 +1,22 @@
+# secrets — never commit
+*.env
+api_keys.enc
+*token*.txt
+.secrets/
+
+# data — lives on the host, not in git
+*.db
+*.db-wal
+*.db-shm
+logs/
+
+# python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# local tooling
+tools/
+.idea/
+.vscode/
