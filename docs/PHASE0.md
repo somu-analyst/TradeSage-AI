@@ -77,7 +77,7 @@ From your laptop:
 
 ```bash
 scp -i ~/Downloads/ssh-key-*.key \
-  "C:/Users/srini/Options_chain_data/TradeOps_Web/chain_probe.py" \
+  "C:/Users/srini/Options_chain_data/TradeSage-AI/chain_probe.py" \
   ubuntu@<PUBLIC_IP>:~/
 ```
 

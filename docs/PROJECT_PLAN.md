@@ -1,4 +1,4 @@
-# Project plan — TradeOps_Web
+# Project plan — TradeSage-AI
 
 _Drafted 2026-08-23. The readable version is an artifact; this is the working copy so a
 fresh session sees it. Keep them in step if either changes._

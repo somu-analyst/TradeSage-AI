@@ -1,4 +1,4 @@
-# TradeOps_Web
+# TradeSage-AI
 
 Hosted, multi-user web front end for the options analytics engine in `../NYSE_DATA`.
 

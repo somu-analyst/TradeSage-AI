@@ -1,4 +1,4 @@
-# TradeOps_Web — Claude Code Reference
+# TradeSage-AI — Claude Code Reference
 
 Hosted, multi-user web front end for the options analytics engine in `NYSE_DATA`.
 **This repo is the WEB APP. It is not the engine.**
